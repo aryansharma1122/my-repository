@@ -1,0 +1,222 @@
+Q1
+
+# Problem: Create a parent class Animal with a method sound(). Then create subclasses
+# Dog and Cat that override the sound() method. Print the sound each animal makes.
+# Hint: Use the same function name in both child classes.
+# Expected Output Example:Dog barks
+# Cat meows
+class Animal:
+    def sound(self):
+        print("Animal sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+
+class Cat(Animal):
+    def sound(self):
+        print("Cat meows")
+
+animal = Animal()
+dog = Dog()
+cat = Cat()
+
+animal.sound()
+dog.sound()
+cat.sound()
+
+Q2
+
+# Problem: Create a class Vehicle with attributes brand and color. Then make a subclass
+# Car that adds attributes speed and price. Write a method show_details() that prints
+# all details of the car.
+# Example:Brand: BMW
+# Color: Black
+# Speed: 220
+
+class Vehicle:
+    def _init_(self, brand, color):
+        self.brand = brand
+        self.color = color
+
+class Car(Vehicle):
+    def _init_(self, brand, color, speed, price):
+        super()._init_(brand, color)
+        self.speed = speed
+        self.price = price
+
+    def show_details(self):
+        print(f"Brand: {self.brand}")
+        print(f"Color: {self.color}")
+        print(f"Speed: {self.speed}")
+        print(f"Price: {self.price}")
+
+car = Car("BMW", "Black", 220, 100000)
+car.show_details()
+
+Q3
+
+# Problem: Create a base class Employee with attributes name and id. Create two
+# subclasses:
+# ● Manager (with attribute department)
+# ● Developer (with attribute programming_language)
+# Each subclass should have a method to display its full details.
+
+# Challenge: Use super() properly to initialize parent attributes.
+class Employee:
+    def _init_(self, name, id):
+        self.name = name
+        self.id = id
+
+    def display(self):
+        print(f"Name: {self.name}")
+        print(f"ID: {self.id}")
+
+class Manager(Employee):
+    def _init_(self, name, id, department):
+        super()._init_(name, id)
+        self.department = department
+
+    def display(self):
+        super().display()
+        print(f"Department: {self.department}")
+
+class Developer(Employee):
+    def _init_(self, name, id, programming_language):
+        super()._init_(name, id)
+        self.programming_language = programming_language
+
+    def display(self):
+        super().display()
+        print(f"Programming Language: {self.programming_language}")
+
+manager = Manager("Alice", 101, "Sales")
+developer = Developer("Bob", 201, "Python")
+
+
+print("Manager Details:")
+manager.display()
+
+print("\nDeveloper Details:")
+developer.display()
+
+Q4
+
+# Problem: Create a base class Shape with a method area() (that prints "Area not
+# defined"). Create subclasses:
+# ● Circle (take radius)
+# ● Rectangle (take length and width)
+# Override the area() method in each subclass to print the correct area.
+# Hint:
+# Formula:
+# Circle → πr2
+# Rectangle → l × w
+import math
+
+class Shape:
+    def area(self):
+        print("Area not defined")
+
+class Circle(Shape):
+    def _init_(self, radius):
+        self.radius = radius
+
+    def area(self):
+        print(f"Circle area: {math.pi * self.radius**2}")
+
+class Rectangle(Shape):
+    def _init_(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        print(f"Rectangle area: {self.length * self.width}")
+
+
+circle = Circle(5)
+rectangle = Rectangle(4, 6)
+
+circle.area()
+rectangle.area()
+
+Q5
+
+
+# Problem: Create a class Account with attributes name, balance, and methods
+# deposit() and withdraw(). Create two subclasses:
+# ● SavingsAccount (adds interest_rate and method add_interest())
+# ● CurrentAccount (adds overdraft_limit)
+# Write a main program to:
+# 1. Create both types of accounts.
+# 2. Perform deposit, withdraw, and add interest operations.
+# 3. Display the final balance.
+
+class Account:
+    def _init_(self, name, balance=0):
+        self.name = name
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+            print(f"Deposited {amount}. New balance: {self.balance}")
+        else:
+            print("Deposit amount must be positive.")
+
+    def withdraw(self, amount):
+        if amount > 0:
+            if self.balance >= amount:
+                self.balance -= amount
+                print(f"Withdrew {amount}. New balance: {self.balance}")
+            else:
+                print("Insufficient funds.")
+        else:
+            print("Withdrawal amount must be positive.")
+
+class SavingsAccount(Account):
+    def _init_(self, name, balance=0, interest_rate=0.01):
+        super()._init_(name, balance)
+        self.interest_rate = interest_rate
+
+    def add_interest(self):
+        interest = self.balance * self.interest_rate
+        self.balance += interest
+        print(f"Interest added: {interest}. New balance: {self.balance}")
+
+class CurrentAccount(Account):
+    def _init_(self, name, balance=0, overdraft_limit=0):
+        super()._init_(name, balance)
+        self.overdraft_limit = overdraft_limit
+
+    def withdraw(self, amount):
+        if amount > 0:
+            if self.balance - amount >= -self.overdraft_limit:
+                self.balance -= amount
+                print(f"Withdrew {amount}. New balance: {self.balance}")
+            else:
+                print("Overdraft limit exceeded.")
+        else:
+            print("Withdrawal amount must be positive.")
+
+
+savings = SavingsAccount("Alice", 1000, 0.02)
+current = CurrentAccount("Bob", 500, 200)
+
+print("Initial Balances:")
+print(f"Savings Account ({savings.name}): {savings.balance}")
+print(f"Current Account ({current.name}): {current.balance}")
+
+print("\nPerforming operations:")
+
+savings.deposit(500)
+savings.withdraw(200)
+savings.add_interest()
+
+current.deposit(100)
+current.withdraw(700) 
+current.withdraw(600) 
+
+print("\nFinal Balances:")
+print(f"Savings Account ({savings.name}): {savings.balance}")
+print(f"Savings Account ({savings.name}): {savings.balance}")
+print(f"Current Account ({current.name}): {current.balance}")
